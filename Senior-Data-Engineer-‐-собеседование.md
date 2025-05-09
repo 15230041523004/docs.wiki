@@ -463,3 +463,38 @@ Thought for a couple of seconds
 | Как сделать **backfill-sandbox** с pay-as-you-go Snowflake warehouses и автоматическим auto-suspend?                               | CI создаёт виртуальный WH «bf-PR-123», метрики query-latency пишутся; `auto_suspend=60`, `auto_resume=true`; после merge webhook сбрасывает WH, счётчик кредитов → отчёт в FinOps.                                |
 
 *(Ещё глубже, ещё нишевее; ответы сверхкраткие.)*
+
+
+### CI/CD — вопросы уровня **Высокая** по Prometheus, Terraform, GitLab
+
+#### Prometheus (мониторинг и автоматизация CI/CD)
+
+| Вопрос                                                                                                                                     | Пример ответа (кратко)                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Как настроить **recording-rule DAG** для расчёта SLI «fresh data < 30 м» с двумя уровнями roll-up, чтобы Alertmanager получал один метрик? | Record 1: сырой `max(timestamp)`. Record 2: Δ с `time()`. Alert: пяти-минутный `avg_over_time` >30 m.                                                         |
+| Стратегия **HA Prometheus + Thanos Querier** при канареечном деплое DAG-ов: как избежать «двоения» алертов?                                | Кластерный Alertmanager с external-labels `replica`, alert-dedup = 3 s; Thanos Ruler держит единственный alert-pipe.                                          |
+| Как внедрить **canary-alert routing**: новые DAG-версии шлют метрики в отдельный tenant, но графики остались общими?                       | Prometheus-relable меняет label `env=canary`; Router (loki/promxy) сливает в графики, а Alertmanager маршрутизирует label `env=canary` в закрытый слэк-канал. |
+| Подход к **alert silencing** через GitLab CI при плановом backfill, чтобы не горело SLO?                                                   | GitLab-job вызывает `amtool silence add` с matcher `job=backfill`, duration = run-window; downstream step `silence expire` после успеха.                      |
+| Как реализовать **Prometheus TSDB snapshot-тест** в CI для проверки, что новый recording-rule не увеличит объём стейта?                    | GitLab-runner стартует prom-kernel, грузит 1 h sample data, меряет `blocks_size` до/после; fail > 10 %.                                                       |
+
+#### Terraform (IaC в потоке CI/CD)
+
+| Вопрос                                                                                                                | Пример ответа (кратко)                                                                                                               |
+| --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Как добиться **организации «zero-trust state backend»** для Terraform без S3 ACL?                                     | State → Consul + Vault Transit encrypt; CI-token получает временный Vault-wrap-token на 10 мин.                                      |
+| Модель **multi-workspace drift-detection**: как GitLab CI узнаёт, что prod-infra изменилась вручную?                  | Ночной `terraform plan -detailed-exitcode`, GitLab-scheduled pipeline; exit-code = 2 — создаёт MR с автогенерированным plan-output.  |
+| Что такое **`run-all` orchestration** (Terraform CLI 1.8+) и зачем для микро-модулей DAG-ов?                          | `terraform run-all plan/apply` применяет директории по графу зависимостей; сокращает время CI, сохраняя изоляцию state.              |
+| Объясните, как использовать **OPA (Rego) + Terraform Sentinel** вместе, чтобы не дублировать правила?                 | Центр — Rego; Sentinel получает json-plan, вызывает OPA SDK; один источник политики для CI (Sentinel) и runtime (Gatekeeper).        |
+| Как автоматизировать **state-version pinning** в модулях, чтобы rollback DAG применял старую схему без migrate state? | В `required_state_version` фиксируем vX; GitLab-CI при rollback пропускает `state-migrate`, потому что .tfstate уже в нужной версии. |
+
+#### GitLab (CI/CD оркестрация)
+
+| Вопрос                                                                                                          | Пример ответа (кратко)                                                                                                                    |
+| --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Как построить **динамические child-pipelines** для 1000 DAG-проектов без замедления основного `.gitlab-ci.yml`? | Parent-pipeline генерирует JSON-список изменённых каталогов; `trigger:include` создаёт child pipelines только для затронутых DAG-ов.      |
+| Механизм **ephemeral Runner autoscaling** на Kubernetes с правильным кешем Docker-layers?                       | GitLab Runner-operator + Spot VM; BuildKit `registry-cache` side-service; node-reuse TTL = 30 мин.                                        |
+| Как реализовать **`needs:` graph splitting** для параллельного backfill & fresh-load, чтобы SLA не сорвался?    | Stage `backfill` как `needs: []`, параллельно stage `daily-load`; общая прод-схема переключается только после успешного `manual promote`. |
+| Подход к **merge-train + data-quality gate**: одна MR обновляет схему, вторая — код. Как синхронизировать?      | Merge-train «stack» MR-ов; quality-job запускает dbt tests на комбинированном образе; оба MR мерджатся атомарно.                          |
+| Как использовать **GitLab Release Evidence** для аудита данных?                                                 | Release-job прикладывает отчёт dbt `run-results.json` и checksum Parquet-снэпшота к `evidence.json`; переход тега в `prod` фиксирует хэш. |
+
+*(Все вопросы — уровень «Высокая», ответы предельно лаконичны.)*
