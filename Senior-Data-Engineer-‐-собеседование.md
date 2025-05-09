@@ -552,17 +552,6 @@ The list spans things like MS SQL CDC over HTTP, gRPC interceptor chains, WebRTC
 | **SOAP MTOM/XOP: как выбрать порог, когда поток выводить на диск?**                                                                              | Эксперт   | В Axis2 ставлю threshold 256 KB; бинарь крупнее идёт как `xop:Include`, что стримится, не блокируя память, и продлевает GC-паузы максимум до миллисекунд.                                                                                                                 |
 | **WS-ReliableMessaging после split-brain брокера: как пересогласовать last-acked sequence-number?**                                              | Insane    | Отправитель формирует `SequenceAcknowledgement` с флагом `Final`; приёмник инициализирует новое `CreateSequence` с `MessageNumber = prevAck+1`, сохраняя идемпотентное продолжение диалога.                                                                               |
 
-
-
-
-**Preparing table portion 2**
-
-I need to prepare the next portion of the large table that covers various protocols. We've already provided some, but now I need to cover remaining ones like JSON-RPC, Thrift, Socket.IO, and others. Each protocol will need a question, a complexity rating, and an example answer that's at least 20 words. I’ll ensure the rows won’t exceed the message length but still include the necessary detail for clarity and completeness, making sure I stick to the format requested.
-
-**Listing protocol questions**
-
-Okay, for each protocol, there are some specific questions we discussed earlier. For JSON-RPC, topics like batching with AWS API GW, server push, content negotiation, BBR compression, and notifications come up. Thrift raises questions like multiplexing, mobile 2G performance, and HTTP/2 header list size. For Socket.IO, we have scaling, offline buffering, and HA failovers. SignalR touches on migration, scaling, and cold starts. With MQTT, we'll cover QoS2 issues, session expiry, and topic alias collisions. RabbitMQ, NiFi, and Zapier also have specific questions around configuration, load balancing, and GDPR compliance.
-
 (протоколы — **JSON-RPC, Thrift, Socket.IO, SignalR, MQTT**)
 
 | Вопрос                                                                                                                             | Сложность | Пример ответа (≥ 20 слов)                                                                                                                                                                       |
