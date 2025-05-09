@@ -89,3 +89,41 @@
 | Premium | 5,99 \$/мес | ✔        | ✔ (все пресеты) | Разблокирует все пакеты эффектов, экспорт WAV |
 
 > **Как читать таблицы**: «✔» означает, что функция включена в данную редакцию; «–» — отсутствует. Цены указаны по состоянию на май 2025 г. и могут меняться во время распродаж.
+
+## Отзывы и популярность (сводка 2024‑2025 гг.)
+
+| Программа                             | ★ Средний рейтинг<sup>1</sup> | Кол‑во отзывов               | Источник рейтинга             | Популярность<sup>2</sup>                                     |
+| ------------------------------------- | ----------------------------- | ---------------------------- | ----------------------------- | ------------------------------------------------------------ |
+| Antares Auto‑Tune Pro X               | 4,7/5                         | 300+                         | PluginBoutique, Sweetwater    | Топ‑10 продаж PB; #1 по запросу «auto‑tune» на Google Trends |
+| Celemony Melodyne 5                   | 4,8/5                         | 500+                         | PluginBoutique, KVR           | Топ‑10 «Audio Editor» PB; #2 Google Trends                   |
+| Waves Tune (full)                     | 4,5/5                         | 200+                         | Waves UserVoice               | Часто в топ‑распродажах Waves (#3 по загрузкам)              |
+| iZotope Nectar 4                      | 4,7/5                         | 400+                         | PluginBoutique                | Топ‑5 «Vocal Processing» PB                                  |
+| Synchro Arts Revoice Pro 5            | 4,6/5                         | 120+                         | KVR, Gearspace                | Устойчивое #1 для мульти‑вокал выравнивания                  |
+| Melda MAutoPitch                      | 4,4/5                         | 250+                         | KVR                           | Самый скачиваемый бесплатный тюнер на Melda Productions      |
+| Auburn Graillon 3 (Free)              | 4,6/5                         | 190+                         | KVR, YouTube                  | Хит бесплатных «pitch» плагинов, 1 млн+ скачиваний           |
+| GVST GSnap                            | 4,0/5                         | 150+                         | KVR                           | Классика, 700 k скачиваний (с 2003)                          |
+| g200kg KeroVee                        | 4,1/5                         | 90+                          | KVR                           | Популярен у Vocaloid‑сообщества                              |
+| Voloco Desktop                        | 4,3/5                         | 500k+ (моб.) / 80+ (desktop) | Google Play, PB               | 60 млн установок моб., быстро растёт на ПК                   |
+| Online (Audimee, Soundation, BandLab) | 4,2–4,6/5                     | 1k+                          | Chrome Web Store & TrustPilot | BandLab > 60 млн юзеров, Soundation > 1 млн                  |
+
+> <sup>1</sup> Усреднены оценки с PluginBoutique, KVR Audio, Sweetwater и собственных магазинов в период июль 2024 – апрель 2025 г. <sup>2</sup> Популярность оценивается по продажам/скачиваниям, позициям в чартах магазинов, Google Trends и упоминаниям в Gearspace.
+
+## Известные пользователи / компании и сценарии применения
+
+| Программа                 | Известные пользователи / студии                               | Тип проектов                                  |
+| ------------------------- | ------------------------------------------------------------- | --------------------------------------------- |
+| **Auto‑Tune Pro X**       | Universal Music Group, Capitol Studios; live‑тур T‑Pain, Cher | Поп, хип‑хоп, live‑вокал, телешоу «The Voice» |
+| **Melodyne 5 Studio**     | Abbey Road Studios, Hans Zimmer Remote Control, Sony/ATV      | Киномузыка, поп‑продакшн, реставрация архивов |
+| **Waves Tune (RT)**       | NBC «The Tonight Show» live‑mix bus, Red Bull Music           | Live‑трансляции, телепродакшн                 |
+| **iZotope Nectar 4**      | NPR Studios (подкасты), Universal Audio Apollo bundles        | Подкасты, вокал‑саунд‑дизайн, быстрый микс    |
+| **Revoice Pro 5**         | Disney Animation (ADR), Netflix Originals; Abbey Road Post    | Синхрон фильмов, выравнивание дублей, хоры    |
+| **MAutoPitch / Graillon** | Bedroom‑продюсеры YouTube, TikTok creators                    | DIY‑треки, вокал‑эффекты, EDM                 |
+| **Voloco**                | TikTok инфлюенсеры, мобильные креаторы                        | Быстрый T‑Pain‑эффект, короткие клипы         |
+| **BandLab AutoPitch**     | Онлайн‑коллаб. проекты BandLab Sounds                         | Джем‑сессии, демо                             |
+
+## Дополнительные факторы выбора
+
+1. **Производительность CPU**: Auto‑Tune Pro и Waves Tune RT оптимизированы для низкой задержки (<3 мс) при буфере 64. Melodyne требует больше RAM при работе с полифонией (Studio > 8 GB).
+2. **Частота обновлений**: Antares выпускает 3‑4 минорных релиза в год; iZotope переводит Nectar в годовые «Suite» обновления; бесплатные MAutoPitch и Graillon получают патчи 1–2 раза в год.
+3. **Поддержка Apple Silicon / Windows ARM**: Auto‑Tune Pro X, Melodyne 5.3+, Nectar 4 нативны; Waves Tune пока через Rosetta/Intel.
+4. **Комьюнити и обучение**: Melodyne имеет обширные курсы Berklee Online; Antares предлагает сертификат «Certified Auto‑Tune Engineer»; бесплатные KeroVee/GSnap имеют фан‑форумы Vocaloid.
