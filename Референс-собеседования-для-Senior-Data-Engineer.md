@@ -443,9 +443,6 @@ Thought for a couple of seconds
 
 *(Ещё глубже, ещё нишевее; ответы сверхкраткие.)*
 
-Thought for a couple of seconds
-
-
 ### DataOps и CI/CD — **уровень «эксперт ++++»**
 
 | Вопрос                                                                                                                             | Пример ответа (сверх-кратко)                                                                                                                                                                                      |
