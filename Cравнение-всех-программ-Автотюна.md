@@ -40,4 +40,52 @@
 
 Примечания: «+» означает наличие функции, «–» – отсутствие. Например, Melodyne традиционно не имеет режима автоматической коррекции (нет «Auto Mode»), зато может вручную править каждую ноту. Для Audimee в онлайн‑режиме коррекция выполняется после загрузки файла (нет обработки «на лету»), зато есть и ручное редактирование вокала.  ARA-поддержка отсутствует у большинства бесплатных и онлайн-решений, зато реализована у Antares Auto-Tune и Melodyne.  Назариме, некоторые плагины (например, Waves Tune Real-Time) являются отдельными продуктами для живой работы и здесь в таблицу не включены.
 
-**Источники:** официальная документация и обзоры функций перечисленных программ и др.
+## Тарифные планы и открываемый функционал (платные программы)
+
+### Antares Auto‑Tune линейка
+
+| Издание   | Цена (USD)                                                                      | Реальное время | Graph Mode | Formant Shift / Throat | Vibrato Ctrl | ARA2 | Harmony/FX                     | Примечания                                            |
+| --------- | ------------------------------------------------------------------------------- | -------------- | ---------- | ---------------------- | ------------ | ---- | ------------------------------ | ----------------------------------------------------- |
+| Access 10 | 79 \$ (MSRP, частые скидки) citeturn0search3                                 | ✔              | –          | –                      | –            | –    | –                              | Базовый Auto Mode (Retune, Humanize), низкая задержка |
+| EFX+ 10   | 199 \$ (MSRP) citeturn2search0                                               | ✔              | –          | ✔ (Throat)             | –            | –    | ✔ (Auto‑EFX rack, Auto‑Motion) | Творческие эффекты и секвенсор фраз                   |
+| Pro X     | 459 \$ (MSRP; подписка Unlimited 24,99 \$/мес) citeturn0search1turn0search4 | ✔              | ✔          | ✔                      | ✔            | ✔    | ✔ (Harmony Engine)             | Полный набор + Multi‑View, Presets, Apple Silicon     |
+
+### Celemony Melodyne 5
+
+| Издание   | Цена (USD)                                                                                                                                                                                                             | Формант макро | Vibrato/Pitch Drift | DNA Polyphony | Мультитрэк | Примечания                                    |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------------- | ------------- | ---------- | --------------------------------------------- |
+| Essential | 99 \$ ([pluginboutique.com](https://www.pluginboutique.com/manufacturers/109-Celemony?srsltid=AfmBOooAXyH--EqMKuc1hmmGDsL4mc13hIH8RUt-4XEDya3s2L2zqxiD&utm_source=chatgpt.com))                                        | –             | –                   | –             | –          | Базовые макросы pitch/time для моновокала     |
+| Assistant | 249 \$ ([pluginboutique.com](https://www.pluginboutique.com/product/3-Studio-Tools/48-Audio-Editor/6446-Melodyne-5-Essential?srsltid=AfmBOornA663NAAJOq0fbs4_WzZFbFpOtCh_Z9LUWbkWwxy3UKQtemx7&utm_source=chatgpt.com)) | ✔             | ✔                   | –             | –          | Полный набор инструментов, Audio‑to‑MIDI      |
+| Editor    | 399 \$ ([pluginboutique.com](https://www.pluginboutique.com/product/3-Studio-Tools/48-Audio-Editor/6446-Melodyne-5-Essential?srsltid=AfmBOornA663NAAJOq0fbs4_WzZFbFpOtCh_Z9LUWbkWwxy3UKQtemx7&utm_source=chatgpt.com)) | ✔             | ✔                   | ✔             | –          | DNA Direct Note Access, Tempo/Scale расширены |
+| Studio    | 699 \$ ([pluginboutique.com](https://www.pluginboutique.com/product/3-Studio-Tools/48-Audio-Editor/6442-Melodyne-5-Studio?srsltid=AfmBOoo70Kco3tMO_-3LTM8fhu8YhweKJEbr0zU4qWuLLObJm9xy9w_m&utm_source=chatgpt.com))    | ✔             | ✔                   | ✔             | ✔          | Многодорожечное редактирование, Sound Editor  |
+
+### Waves Tune
+
+| Издание        | Цена (USD)                                  | Графический режим | Формант/Вибрато | MIDI | Реальное время |
+| -------------- | ------------------------------------------- | ----------------- | --------------- | ---- | -------------- |
+| Tune Real‑Time | 199 \$ (часто 49,99 \$) citeturn1search0 | –                 | ✔               | –    | ✔              |
+| Tune LT        | 99 \$ (часто 34,99 \$) citeturn1search0  | ✔ (лайт)          | ✔               | –    | –              |
+| Tune (full)    | 499 \$ (часто 99 \$) citeturn1search4    | ✔                 | ✔               | ✔    | –              |
+
+### iZotope Nectar 4
+
+| Издание  | Цена (USD)                 | Pitch Module | Harmony | Melodyne Essential | Примечания                             |
+| -------- | -------------------------- | ------------ | ------- | ------------------ | -------------------------------------- |
+| Elements | 99 \$ (часто 49 \$)        | Базовый      | –       | –                  | Pitch‑коррекция, EQ/компрессор пресеты |
+| Standard | 199 \$ citeturn1search5 | Расширенный  | ✔       | –                  | Авто‑левел, Unmask                     |
+| Advanced | 299 \$ citeturn1search1 | Расширенный  | ✔       | ✔                  | Доп. модули: Voices, Dialogue De‑Noise |
+
+### Synchro Arts Revoice Pro 5
+
+| Издание | Цена (USD)                 | SmartAlign/Pitch | Warp (Graph) | Doubler | ARA2 |
+| ------- | -------------------------- | ---------------- | ------------ | ------- | ---- |
+| Pro 5   | 299 \$ citeturn1search2 | ✔                | ✔            | ✔       | ✔    |
+
+### Voloco Desktop
+
+| Издание | Цена        | Форманты | Harmony         | Примечания                                    |
+| ------- | ----------- | -------- | --------------- | --------------------------------------------- |
+| Free    | 0 \$        | ✔        | ✔ (баз.)        | Ограниченный набор эффектов                   |
+| Premium | 5,99 \$/мес | ✔        | ✔ (все пресеты) | Разблокирует все пакеты эффектов, экспорт WAV |
+
+> **Как читать таблицы**: «✔» означает, что функция включена в данную редакцию; «–» — отсутствует. Цены указаны по состоянию на май 2025 г. и могут меняться во время распродаж.
