@@ -163,23 +163,6 @@ Thought for 7 seconds
 [1]: https://dagster.io/guides/data-governance/data-observability-in-2025-pillars-pros-cons-best-practices?utm_source=chatgpt.com "Data Observability in 2025: Pillars, Pros/Cons & Best Practices"
 [2]: https://medium.com/%40dataeducationholdings/the-future-of-data-engineering-in-an-ai-driven-world-2863133462ab?utm_source=chatgpt.com "The Future of Data Engineering in an AI-Driven World - Medium"
 
-### Масштабирование и оптимизация — ещё вопросы **уровень Высокая**
-
-| Вопрос                                                                                    | Пример ответа (кратко)                                                                                                                                                                |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Как устранить **skew** при распределённом JOIN `key=x` в Spark/Trino?                     | Добавляем «salt»-ключ (random\_suffix) на стороне перекошенной таблицы и реплицируем маленькую таблицу (broadcast) → нагрузка равномерно распределяется, shuffle-spill падает.        |
-| Стратегия управления **memory & GC** для Spark-job c > 200 ГБ RAM?                        | Использую G1 GC, `spark.memory.fraction=0.6`, Kryo-серилизацию, крупный page size (Transparent Huge Pages off); spills идут на NVMe, а горячие RDD кешируются в off-heap (Arrow).     |
-| Как организовать **tiered buffer cache** (RAM → SSD → S3) в Lakehouse?                    | Alluxio/Delta Cache: горячие блоки в RAM, тёплые на NVMe SSD, холодные в объект-сторе; eviction LRU, prefetch по популярным префиксам.                                                |
-| Оптимизация **векторной БД** (FAISS/Milvus) под миллиард эмбеддингов.                     | Шардируем по HNSW-графам, применяем IVF + PQ; параллельно строим градиентное обновление индексов, кэшируем top-N search в Redis для «повторяемых» запросов.                           |
-| Как решается **concurrency control** при 1 000+ одновременных DDL/DML Snowflake?          | Включаем мультикластер-виртуальный warehouse, выставляем `STATEMENT_QUEUED_TIMEOUT`; heavy DML выносим в отдельный pool, а оптимизатор применяет MV rewrite, уменьшая конфликт locks. |
-| В чём польза **dictionary encoding substitution** для низкокардинальных колонок?          | Короткий int-код заменяет длинную строку, повышая компрессию и ускоряя scan; lookup-таблица кешируется, а predicate-push-down работает по integer.                                    |
-| Подход к **materialized result-cache** c корректной инвалидацией в Presto/Trino.          | Cache-service хранит fingerprint запроса + snapshot ID таблиц; при commit новой версии snapshot ID меняется → hit пропадает, и cache перестраивается.                                 |
-| Как масштабировать **графовые запросы** (Cypher / Gremlin) на кластере?                   | Партиционируем вершины по hash ID с edge-cut < 10 %, вводим «super-nodes» реплицированные, используем Pregel-style итеративный engine с BSP-синхронизацией.                           |
-| Что такое **adaptive query execution** (AQE) в Spark 3+ и когда оно спасает?              | Во время рантайма движок пересчитывает план: меняет join-strategy (broadcast ↔ shuffle), объединяет мелкие файлы, коалесцирует шард → до 2× ускорения на «грязных» данных.            |
-| Как построить **геораспределённую репликацию** ClickHouse без потери SLI?                 | Используем `ReplicatedMergeTree` + `Keeper shard`-пулы; async replication с lag alert < 5 с, а critical dashboards читают local-copy через proxysql fallback.                         |
-| Минимизация **cold-start latency** в serverless-Spark (Dataproc Serverless / EMR on EKS). | Pre-warmed pools, динамический overlay JAR-layer, cache image-layers (Docker), и runtime-reuse driver-container → старт < 20 с вместо минуты.                                         |
-| Зачем и как применять **multi-level partition-pruning** в BigQuery?                       | Первичное разбиение — дата, вторичное кластеризация — customer\_id; движок сначала отфильтровывает нужные даты, затем бинарный поиск кластер-блоков → IO падает на порядки.           |
-
 
 
 ## Потоковая обработка
@@ -215,8 +198,22 @@ Thought for 7 seconds
 | Как работает **dynamic partition pruning** (Spark, Trino) и почему он критичен при многотабличных JOIN? | Во время выполнения движок извлекает список партиций правой таблицы и передаёт в скан левой → читаются только нужные. Без DPP читаются все партиции и тратятся минуты на shuffle.               |
 | Стратегия **метаданных-кеша** для каталога в Lakehouse с миллиардами партиций.                          | Локальный LRU-кеш на worker’е + distributed-kv (Redis/Alluxio) на горячие разделы, периодическая «snapshot-cache» pre-warm s3-list; reduces Hive-metastore latency в 10×.                       |
 
-*(Все пункты — сложность «Высокая», ответы лаконичны.)*
+### Масштабирование и оптимизация — ещё вопросы **уровень Высокая**
 
+| Вопрос                                                                                    | Пример ответа (кратко)                                                                                                                                                                |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Как устранить **skew** при распределённом JOIN `key=x` в Spark/Trino?                     | Добавляем «salt»-ключ (random\_suffix) на стороне перекошенной таблицы и реплицируем маленькую таблицу (broadcast) → нагрузка равномерно распределяется, shuffle-spill падает.        |
+| Стратегия управления **memory & GC** для Spark-job c > 200 ГБ RAM?                        | Использую G1 GC, `spark.memory.fraction=0.6`, Kryo-серилизацию, крупный page size (Transparent Huge Pages off); spills идут на NVMe, а горячие RDD кешируются в off-heap (Arrow).     |
+| Как организовать **tiered buffer cache** (RAM → SSD → S3) в Lakehouse?                    | Alluxio/Delta Cache: горячие блоки в RAM, тёплые на NVMe SSD, холодные в объект-сторе; eviction LRU, prefetch по популярным префиксам.                                                |
+| Оптимизация **векторной БД** (FAISS/Milvus) под миллиард эмбеддингов.                     | Шардируем по HNSW-графам, применяем IVF + PQ; параллельно строим градиентное обновление индексов, кэшируем top-N search в Redis для «повторяемых» запросов.                           |
+| Как решается **concurrency control** при 1 000+ одновременных DDL/DML Snowflake?          | Включаем мультикластер-виртуальный warehouse, выставляем `STATEMENT_QUEUED_TIMEOUT`; heavy DML выносим в отдельный pool, а оптимизатор применяет MV rewrite, уменьшая конфликт locks. |
+| В чём польза **dictionary encoding substitution** для низкокардинальных колонок?          | Короткий int-код заменяет длинную строку, повышая компрессию и ускоряя scan; lookup-таблица кешируется, а predicate-push-down работает по integer.                                    |
+| Подход к **materialized result-cache** c корректной инвалидацией в Presto/Trino.          | Cache-service хранит fingerprint запроса + snapshot ID таблиц; при commit новой версии snapshot ID меняется → hit пропадает, и cache перестраивается.                                 |
+| Как масштабировать **графовые запросы** (Cypher / Gremlin) на кластере?                   | Партиционируем вершины по hash ID с edge-cut < 10 %, вводим «super-nodes» реплицированные, используем Pregel-style итеративный engine с BSP-синхронизацией.                           |
+| Что такое **adaptive query execution** (AQE) в Spark 3+ и когда оно спасает?              | Во время рантайма движок пересчитывает план: меняет join-strategy (broadcast ↔ shuffle), объединяет мелкие файлы, коалесцирует шард → до 2× ускорения на «грязных» данных.            |
+| Как построить **геораспределённую репликацию** ClickHouse без потери SLI?                 | Используем `ReplicatedMergeTree` + `Keeper shard`-пулы; async replication с lag alert < 5 с, а critical dashboards читают local-copy через proxysql fallback.                         |
+| Минимизация **cold-start latency** в serverless-Spark (Dataproc Serverless / EMR on EKS). | Pre-warmed pools, динамический overlay JAR-layer, cache image-layers (Docker), и runtime-reuse driver-container → старт < 20 с вместо минуты.                                         |
+| Зачем и как применять **multi-level partition-pruning** в BigQuery?                       | Первичное разбиение — дата, вторичное кластеризация — customer\_id; движок сначала отфильтровывает нужные даты, затем бинарный поиск кластер-блоков → IO падает на порядки.           |
 
 
 ## Инструменты и технологии
